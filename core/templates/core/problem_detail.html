@@ -1,5 +1,6 @@
 {% extends "core/base.html" %}
 {% block title %}{{ problem.title }}{% endblock %}
+{% block body_class %}problem-workspace{% endblock %}
 {% block content %}
 <div class="problem-nav">
   <a class="btn btn-ghost" href="{% url 'problems' %}">&larr; All problems</a>
@@ -9,7 +10,7 @@
   </div>
 </div>
 <div class="problem-layout">
-  <div class="statement panel">
+  <section class="statement panel" aria-label="Problem statement" tabindex="0">
     <h1>{{ problem.seq }}. {{ problem.title }}
       <span class="diff diff-{{ problem.level }}">{{ problem.level }}</span>
     </h1>
@@ -23,15 +24,18 @@
     {% if problem.input_format %}
     <h3>Input</h3><p>{{ problem.input_format }}</p>
     {% endif %}
+    {% if problem.output_format %}
+    <h3>Output</h3><p>{{ problem.output_format }}</p>
+    {% endif %}
     <h3>Example</h3>
     <div class="sample-grid">
       <div><div class="muted" style="font-size:12px">Input</div><pre>{{ sample_input }}</pre></div>
       <div><div class="muted" style="font-size:12px">Output</div><pre>{{ sample_output }}</pre></div>
     </div>
     {% if problem.hint %}<div id="sampleHint" hidden>{{ problem.hint|safe }}</div>{% endif %}
-  </div>
+  </section>
 
-  <div>
+  <section class="coding-workspace" aria-label="Code and results">
     <div class="editor-panel">
       <div class="editor-toolbar">
         <span class="fname">main.py</span>
@@ -40,15 +44,15 @@
       </div>
       <textarea id="codeArea">{{ saved_code }}</textarea>
     </div>
-    <div style="display:flex;gap:10px;margin-top:12px">
+    <div class="workspace-actions">
       <button class="btn" id="runBtn" style="background:#1d4ed8;color:#fff">▶ Run (sample)</button>
       <button class="btn btn-primary" id="submitBtn">Submit</button>
       <span class="muted" id="saveState" style="align-self:center;font-size:12px"></span>
     </div>
-    <div class="result-panel" id="resultPanel">
+    <div class="result-panel" id="resultPanel" role="region" aria-label="Run and submission results" aria-live="polite" tabindex="0">
       <div class="muted">Run your code on the sample, or Submit to check all test cases.</div>
     </div>
-  </div>
+  </section>
 </div>
 {% endblock %}
 
@@ -60,7 +64,8 @@ const editor = CodeMirror.fromTextArea(document.getElementById("codeArea"), {
   indentUnit: 4, tabSize: 4, matchBrackets: true,
   extraKeys: { Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    ", "end") },
 });
-editor.setSize(null, 380);
+editor.setSize(null, "100%");
+new ResizeObserver(() => editor.refresh()).observe(document.querySelector(".editor-panel"));
 
 let saveTimer = null;
 editor.on("change", () => {

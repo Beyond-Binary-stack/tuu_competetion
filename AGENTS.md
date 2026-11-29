@@ -25,4 +25,8 @@
 - Judge rules: `input("prompt")` prompts are NOT printed (students learn to write prompts); output lines must match
   exactly except numbers compare by value (`120` == `120.0`, tiny float error ignored). See `outputs_match`.
 - Problems: students are beginners (course book chapters 1-2 up to the `for` loop: no `//`, no `:.2f`, no lists).
-  Source of truth is `PROBLEMS` in `core/management/commands/seed.py`; `seed` deletes problems not in the list.
+  Original-round source is `PROBLEMS` in `core/management/commands/seed.py`; final-round source is
+  `core/management/commands/seed_final.py` (10 medium, 5 hard). `python manage.py seed_final --check` validates
+  solutions without DB changes; `python manage.py seed_final` installs the final round without changing groups or clock.
+  Both seed commands delete problems outside their own list and associated submissions/saved code: back up first.
+  Running `seed` after `seed_final` replaces the final round with the original round.

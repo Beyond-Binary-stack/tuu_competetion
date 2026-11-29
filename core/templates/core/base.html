@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="{% static 'vendor/codemirror/codemirror.min.css' %}">
 <link rel="stylesheet" href="{% static 'vendor/codemirror/theme/material-darker.min.css' %}">
 <link rel="icon" type="image/png" href="{% static 'img/unity-logo.png' %}">
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261129-workspace">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 <header class="topbar">
   <div class="brand">
     <div class="brand-name">THE UNITY UNIVERSITY</div>
